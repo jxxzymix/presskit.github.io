@@ -18,3 +18,46 @@ html{scroll-padding-top:calc(var(--nav-h) + 24px)}body{font-size:16px;line-heigh
 @media(max-width:360px){.nav .brand img{width:58px}.pit-bar button{min-width:40px;width:40px}.nav .menu{padding-inline:8px}}
 @media(max-height:500px) and (orientation:landscape){.pit-player{max-height:calc(100dvh - 76px);bottom:8px}.player-open.player-collapsed .top{bottom:130px}}
 @media print{.nav-group-label{display:none!important}}
+
+/* Responsive containment: shared across all signature pages. */
+@media screen {
+  *, *::before, *::after { box-sizing: border-box; }
+  main, section, .hero-copy, .portrait, .track, .track > div, .panel, .tile, footer > *, .editorial-split > *, .release-detail > *, .epk-cover > * { min-width: 0; }
+  img, video, canvas, svg, iframe { max-width: 100%; }
+  .hero, .portrait, .ticker, .tile { overflow: clip; }
+  .actions, .cockpit-stats, .pit-tools { flex-wrap: wrap; }
+  .actions > *, .track > div > *, .compact-list > *, footer a { max-width: 100%; overflow-wrap: anywhere; }
+  .bread { flex-wrap: wrap; overflow-wrap: anywhere; }
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  dialog { box-sizing: border-box; max-width: calc(100% - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; }
+  dialog > *, .command-results, #modal-content { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .queue-row { grid-template-columns: minmax(0,1fr) auto auto; }
+  .queue-row button { min-width: 0; overflow-wrap: anywhere; }
+  .track > div { flex-wrap: wrap; }
+  .nav-more[open] > div { max-width: calc(100vw - 24px); }
+  [hidden] { display: none !important; }
+}
+@media screen and (max-width:700px) {
+  .hero h1, .epk-cover h1 { font-size: clamp(54px, 17vw, 112px); overflow-wrap: anywhere; }
+  .nav .brand { min-width: 0; flex-shrink: 1; }
+  .nav .brand img { max-width: 100%; }
+  .nav nav { max-height: calc(100vh - var(--nav-h) - 76px); max-height: calc(100dvh - var(--nav-h) - 76px - env(safe-area-inset-bottom,0px)); overscroll-behavior: contain; }
+  .nav-more[open] > div { min-width: 0; width: 100%; }
+  .mobile-dock { padding-bottom: env(safe-area-inset-bottom,0px); }
+  .mobile-dock a { min-width: 0; }
+  .mobile-dock b { overflow-wrap: anywhere; }
+  .pit-player { max-width: calc(100% - 16px); }
+  .pit-bar { flex-wrap: wrap; }
+  .pit-meta { flex-basis: 90px; }
+  .track > div { min-width: 0; }
+  .track .play, .track .save-track, .track .share-track, .track [data-queue] { min-width: 0; flex: 1 1 64px; }
+  .stage-diagram div { min-width: 0; overflow-wrap: anywhere; }
+}
+@media screen and (max-width:390px) {
+  .track, .tracks.list-view .track { grid-template-columns: minmax(0,1fr); }
+  .track > img { width: 100%; max-height: 240px; object-fit: contain; }
+  .route-map .tiles { grid-template-columns: minmax(0,1fr); }
+}
+@media screen and (max-height:500px) and (orientation:landscape) {
+  .pit-player { bottom: 8px; max-height: calc(100dvh - 24px); }
+}
